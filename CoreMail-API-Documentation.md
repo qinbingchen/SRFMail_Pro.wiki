@@ -34,15 +34,18 @@ isRedirected | 是否被转发/退回
       "status": 1,
       "isRejected": false,
       "isRedirected": false,
-      "operations": [
-        {
-          "type": 2,
-          "operator": "o_username",
-          "receiver": "r_username",
-          "message": "couldn't proceed with your request",
-          "time": "2015.6.30 23:59:60"
-        }
-      ]
+      "labels": [
+        "label1",
+        "label2"
+      ],
+      "deadline": {
+        "year": 2015,
+        "month": 6,
+        "day": 30,
+        "hour": 23,
+        "minute": 59,
+        "second": 60
+      }
     }
   ]
 }
@@ -70,6 +73,18 @@ id |  会话ID
   "status": 1,
   "isRejected": false,
   "isRedirected": false,
+  "labels": [
+    "label1",
+    "label2"
+  ],
+  "deadline": {
+    "year": 2015,
+    "month": 6,
+    "day": 30,
+    "hour": 23,
+    "minute": 59,
+    "second": 60
+  },
   "operations": [
     {
       "type": 2,
@@ -88,18 +103,6 @@ id |  会话ID
         "to": "appleseed@apple.com",
         "subject": "Email Subject Goes Here",
         "html": "<p>...</p>",
-        "label": [
-          "label1",
-          "label2"
-        ],
-        "deadline": {
-          "year": 2015,
-          "month": 6,
-          "day": 30,
-          "hour": 23,
-          "minute": 59,
-          "second": 60
-        },
         "attachments": [
           {
             "title": "photo.jpeg",
@@ -114,18 +117,6 @@ id |  会话ID
     "to": "appleseed@apple.com",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
-    "label": [
-      "label1",
-      "label2"
-    ],
-    "deadline": {
-      "year": 2015,
-      "month": 6,
-      "day": 30,
-      "hour": 23,
-      "minute": 59,
-      "second": 60
-    },
     "attachments": [
       {
         "title": "photo.jpeg",
@@ -138,18 +129,6 @@ id |  会话ID
     "to": "appleseed@apple.com",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
-    "label": [
-      "label1",
-      "label2"
-    ],
-    "deadline": {
-      "year": 2015,
-      "month": 6,
-      "day": 30,
-      "hour": 23,
-      "minute": 59,
-      "second": 60
-    },
     "attachments": [
       {
         "title": "photo.jpeg",
@@ -185,3 +164,56 @@ id |  会话ID
     Send: 9,
     MarkFailed: 10,
     MarkSuccess: 11
+
+## 动作
+
+#### 分派邮件
+
+方法：`POST`
+地址：`/api/action/dispatch`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+readonly | 只读处理者用户名列表，JSON数组
+readreply | 可回复处理者用户列表，JSON数组
+
+##### 返回（JSON）
+
+通用错误代码
+
+#### 重定向邮件（退回或转发）
+
+方法：`POST`
+地址：`/api/action/redirect`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+user | 接收对象，为 nil 表示退回到 dispatcher
+
+##### 返回（JSON）
+
+通用错误代码
+
+#### 提交审核
+
+方法：`POST/multipart`
+地址：`/api/action/submit_for_review`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+subject | 邮件标题
+html | 邮件内容
+attachments | 附件（文件提交）
+
+##### 返回（JSON）
+
+通用错误代码
