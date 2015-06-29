@@ -87,8 +87,7 @@ id |  会话ID
         "attachments": [
           {
             "title": "photo.jpeg",
-            "content_type": "image/jpeg",
-            "url": "http://storage.renfei.org/att/mailpro/1/photo.jpeg"
+            "id": "93C69219-9E0E-42AC-BE62-612F0EEDFA2F"
           }
         ]
       }
@@ -106,8 +105,7 @@ id |  会话ID
     "attachments": [
       {
         "title": "photo.jpeg",
-        "content_type": "image/jpeg",
-        "url": "http://storage.renfei.org/att/mailpro/1/photo.jpeg"
+        "id": "93C69219-9E0E-42AC-BE62-612F0EEDFA2F"
       }
     ]
   },
@@ -118,8 +116,7 @@ id |  会话ID
     "attachments": [
       {
         "title": "photo.jpeg",
-        "content_type": "image/jpeg",
-        "url": "http://storage.renfei.org/att/mailpro/1/photo.jpeg"
+        "id": "93C69219-9E0E-42AC-BE62-612F0EEDFA2F"
       }
     ]
   }
