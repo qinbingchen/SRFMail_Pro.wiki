@@ -44,14 +44,7 @@ isRedirected | 是否被转发/退回
           "label1",
           "label2"
         ],
-        "deadline": {
-          "year": 2015,
-          "month": 6,
-          "day": 30,
-          "hour": 23,
-          "minute": 59,
-          "second": 60
-        }
+        "deadline": "2015-06-29T10:43:18.897Z"
       }
     }
   ]
@@ -86,14 +79,7 @@ id |  会话ID
       "operator": "o_username",
       "receiver": "r_username",
       "message": "please correct all the errors :)",
-      "time": {
-        "year": 2015,
-        "month": 6,
-        "day": 30,
-        "hour": 23,
-        "minute": 59,
-        "second": 60
-      },
+      "time": "2015-06-29T10:43:18.897Z",
       "mail": {
         "to": "appleseed@apple.com",
         "subject": "Email Subject Goes Here",
@@ -113,14 +99,7 @@ id |  会话ID
       "label1",
       "label2"
     ],
-    "deadline": {
-      "year": 2015,
-      "month": 6,
-      "day": 30,
-      "hour": 23,
-      "minute": 59,
-      "second": 60
-    },
+    "deadline": "2015-06-29T10:43:18.897Z",
     "to": "appleseed@apple.com",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
