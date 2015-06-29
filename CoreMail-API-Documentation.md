@@ -6,6 +6,9 @@
 地址：`/api/session/get_list`
 
 ##### 参数
+
+调用者可以使用以下参数的任意组合来限定筛选结果。
+
 参数名称 | 解释
 --- | --- 
 status |  会话状态，数值含义见下文
@@ -157,3 +160,28 @@ id |  会话ID
   }
 }
 ```
+
+#### status 代码
+
+    New: 0,
+    Dispatched: 1,
+    WaitingForReview: 2,
+    WaitingForSend: 3,
+    Success: 4,
+    PermError: 5,
+    TempError: 6
+
+#### operation type 代码
+
+    NotAnOperation: 0,
+    Dispatch: 1,
+    Redirect: 2,
+    SubmitForReview: 3,
+    Reject: 4,
+    Pass: 5,
+    SubmitForSend: 6,
+    Retry: 7,
+    Abort: 8,
+    Send: 9,
+    MarkFailed: 10,
+    MarkSuccess: 11
