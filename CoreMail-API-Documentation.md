@@ -268,11 +268,11 @@ id | 会话 ID
 ```
 {
   "code": 1,
-  "errorDescription": "Unauthorized"
+  "message": "Unauthorized"
 }
 
 {
   "code": 2,
-  "errorDescription": "Logic Failure"
+  "message": "Logic Failure"
 }
 ```
