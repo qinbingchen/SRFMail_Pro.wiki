@@ -1,6 +1,6 @@
 ## 信息提取
 
-#### 获取会话列表
+### 获取会话列表
 
 方法：`GET`
 地址：`/api/session/get_list`
@@ -51,7 +51,7 @@ isRedirected | 是否被转发/退回
 }
 ```
 
-#### 获取会话详情
+### 获取会话详情
 
 方法：`GET`
 地址：`/api/session/get_detail`
@@ -140,7 +140,7 @@ id |  会话ID
 }
 ```
 
-#### status 代码
+### status 代码
 
     New: 0,
     Dispatched: 1,
@@ -150,7 +150,7 @@ id |  会话ID
     PermError: 5,
     TempError: 6
 
-#### operation type 代码
+### operation type 代码
 
     NotAnOperation: 0,
     Dispatch: 1,
@@ -167,7 +167,7 @@ id |  会话ID
 
 ## 动作
 
-#### 分派邮件
+### 分派邮件
 
 方法：`POST`
 地址：`/api/action/dispatcher/dispatch`
@@ -184,7 +184,7 @@ readreply | 可回复处理者用户列表，JSON数组
 
 通用错误消息返回
 
-#### 重定向邮件（退回或转发）
+### 重定向邮件（退回或转发）
 
 方法：`POST`
 地址：`/api/action/worker/redirect`
@@ -200,7 +200,7 @@ user | 接收对象，为 nil 表示退回到 dispatcher
 
 通用错误消息返回
 
-#### 提交邮件（发出或审核）
+### 提交邮件（发出或审核）
 
 方法：`POST/multipart`
 地址：`/api/action/worker/submit_for_review`
@@ -220,7 +220,7 @@ reviewer | 指定审核用户的用户名
 
 通用错误消息返回
 
-#### 审核不通过
+### 审核不通过
 
 方法：`POST`
 地址：`/api/action/reviewer/reject`
@@ -235,7 +235,7 @@ id | 会话 ID
 
 通用错误消息返回
 
-#### 审核通过
+### 审核通过
 
 方法：`POST`
 地址：`/api/action/reviewer/pass`
@@ -252,7 +252,7 @@ id | 会话 ID
 
 ## 通用错误消息
 
-#### 成功
+### 成功
 
 ```
 {
@@ -261,7 +261,7 @@ id | 会话 ID
 }
 ```
 
-#### 失败
+### 失败
 
 ```
 {
