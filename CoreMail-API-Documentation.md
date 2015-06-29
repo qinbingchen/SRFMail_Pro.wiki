@@ -259,7 +259,7 @@ id | 会话 ID
 ```
 {
   "code": 0,
-  "errorDescription": "Success"
+  "message": "Success"
 }
 ```
 
