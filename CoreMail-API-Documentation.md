@@ -170,7 +170,7 @@ id |  会话ID
 #### 分派邮件
 
 方法：`POST`
-地址：`/api/action/dispatch`
+地址：`/api/action/dispatcher/dispatch`
 
 ##### 参数
 
@@ -182,12 +182,12 @@ readreply | 可回复处理者用户列表，JSON数组
 
 ##### 返回（JSON）
 
-通用错误代码
+通用错误消息返回
 
 #### 重定向邮件（退回或转发）
 
 方法：`POST`
-地址：`/api/action/redirect`
+地址：`/api/action/worker/redirect`
 
 ##### 参数
 
@@ -198,12 +198,12 @@ user | 接收对象，为 nil 表示退回到 dispatcher
 
 ##### 返回（JSON）
 
-通用错误代码
+通用错误消息返回
 
-#### 提交审核
+#### 提交邮件（发出或审核）
 
 方法：`POST/multipart`
-地址：`/api/action/submit_for_review`
+地址：`/api/action/worker/submit_for_review`
 
 ##### 参数
 
@@ -213,7 +213,64 @@ id | 会话 ID
 subject | 邮件标题
 html | 邮件内容
 attachments | 附件（文件提交）
+needReview | 是否需要审核，`true`或`false`
+reviewer | 指定审核用户的用户名
 
 ##### 返回（JSON）
 
-通用错误代码
+通用错误消息返回
+
+#### 审核不通过
+
+方法：`POST`
+地址：`/api/action/reviewer/reject`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+#### 审核通过
+
+方法：`POST`
+地址：`/api/action/reviewer/pass`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+## 通用错误消息
+
+#### 成功
+
+```
+{
+  "code": 0,
+  "errorDescription": "Success"
+}
+```
+
+#### 失败
+
+```
+{
+  "code": 1,
+  "errorDescription": "Unauthorized"
+}
+
+{
+  "code": 2,
+  "errorDescription": "Logic Failure"
+}
+```
