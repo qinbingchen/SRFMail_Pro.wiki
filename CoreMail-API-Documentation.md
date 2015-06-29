@@ -2,8 +2,8 @@
 
 #### 获取会话列表
 
-方法：GET
-地址：/api/session/get_list
+方法：`GET`
+地址：`/api/session/get_list`
 
 ##### 参数
 参数名称 | 解释
@@ -47,8 +47,8 @@ isRedirected | 是否被转发/退回
 
 #### 获取会话详情
 
-方法：GET
-地址：/api/session/get_detail
+方法：`GET`
+地址：`/api/session/get_detail`
 
 ##### 参数
 参数名称 | 解释
