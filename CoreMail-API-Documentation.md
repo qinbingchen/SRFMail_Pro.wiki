@@ -204,7 +204,7 @@ user | 接收对象，省略此参数表示退回到 dispatcher
 ### 提交邮件（发出或审核）
 
 方法：`POST/multipart`
-地址：`/api/action/worker/submit_for_review`
+地址：`/api/action/worker/submit`
 
 ##### 参数
 
