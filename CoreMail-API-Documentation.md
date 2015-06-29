@@ -34,17 +34,24 @@ isRedirected | 是否被转发/退回
       "status": 1,
       "isRejected": false,
       "isRedirected": false,
-      "labels": [
-        "label1",
-        "label2"
-      ],
-      "deadline": {
-        "year": 2015,
-        "month": 6,
-        "day": 30,
-        "hour": 23,
-        "minute": 59,
-        "second": 60
+      "income": {
+        "subject": "Bugs and Missing Features",
+        "from": {
+          "address": "ushanbb@gmail.com",
+          "name": "Ushan Boyd"
+        },
+        "labels": [
+          "label1",
+          "label2"
+        ],
+        "deadline": {
+          "year": 2015,
+          "month": 6,
+          "day": 30,
+          "hour": 23,
+          "minute": 59,
+          "second": 60
+        }
       }
     }
   ]
@@ -73,18 +80,6 @@ id |  会话ID
   "status": 1,
   "isRejected": false,
   "isRedirected": false,
-  "labels": [
-    "label1",
-    "label2"
-  ],
-  "deadline": {
-    "year": 2015,
-    "month": 6,
-    "day": 30,
-    "hour": 23,
-    "minute": 59,
-    "second": 60
-  },
   "operations": [
     {
       "type": 2,
@@ -114,6 +109,18 @@ id |  会话ID
     }
   ],
   "income": {
+    "labels": [
+      "label1",
+      "label2"
+    ],
+    "deadline": {
+      "year": 2015,
+      "month": 6,
+      "day": 30,
+      "hour": 23,
+      "minute": 59,
+      "second": 60
+    },
     "to": "appleseed@apple.com",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
