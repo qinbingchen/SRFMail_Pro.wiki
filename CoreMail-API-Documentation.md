@@ -177,7 +177,7 @@ readreply | 可回复处理者用户列表，JSON数组
 参数名称 | 解释
 --- | --- 
 id | 会话 ID
-user | 接收对象，为 nil 表示退回到 dispatcher
+user | 接收对象，省略此参数表示退回到 dispatcher
 
 ##### 返回（JSON）
 
@@ -213,6 +213,7 @@ reviewer | 指定审核用户的用户名
 参数名称 | 解释
 --- | --- 
 id | 会话 ID
+message | 审核消息
 
 ##### 返回（JSON）
 
