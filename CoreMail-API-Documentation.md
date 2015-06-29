@@ -112,12 +112,16 @@ id |  会话ID
     }
   ],
   "income": {
+    "subject": "Bugs and Missing Features",
+    "from": {
+      "address": "ushanbb@gmail.com",
+      "name": "Ushan Boyd"
+    },
     "labels": [
       "label1",
       "label2"
     ],
-    "deadline": "2015-06-29T10:43:18.897Z",
-    "to": "appleseed@apple.com",
+    "deadline": "2015-06-29T10:43:18.897Z"
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
     "attachments": [
