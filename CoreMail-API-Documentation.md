@@ -18,7 +18,7 @@ password | 密码
 
 ### 获取审核专员列表
 
-方法：`POST`
+方法：`GET`
 地址：`/api/user/list_reviewers`
 
 ##### 参数
