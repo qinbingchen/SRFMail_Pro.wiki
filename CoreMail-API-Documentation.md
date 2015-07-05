@@ -102,7 +102,8 @@ isRedirected | 是否被转发/退回
           "label1",
           "label2"
         ],
-        "deadline": "2015-06-29T10:43:18.897Z"
+        "deadline": "2015-06-29T10:43:18.897Z",
+        "time": "2015-06-29T10:43:18.897Z"
       }
     }
   ]
@@ -161,7 +162,8 @@ id |  会话ID
       "label1",
       "label2"
     ],
-    "deadline": "2015-06-29T10:43:18.897Z"
+    "deadline": "2015-06-29T10:43:18.897Z",
+    "time": "2015-06-29T10:43:18.897Z",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
     "attachments": [
