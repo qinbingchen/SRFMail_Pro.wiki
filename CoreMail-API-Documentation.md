@@ -94,10 +94,10 @@ isRedirected | 是否被转发/退回
       "isRedirected": false,
       "income": {
         "subject": "Bugs and Missing Features",
-        "from": {
+        "from": [{
           "address": "ushanbb@gmail.com",
           "name": "Ushan Boyd"
-        },
+        }],
         "labels": [
           "label1",
           "label2"
@@ -154,10 +154,10 @@ id |  会话ID
   ],
   "income": {
     "subject": "Bugs and Missing Features",
-    "from": {
+    "from": [{
       "address": "ushanbb@gmail.com",
       "name": "Ushan Boyd"
-    },
+    }],
     "labels": [
       "label1",
       "label2"
