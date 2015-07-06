@@ -323,9 +323,9 @@ id |  会话ID
 参数名称 | 解释
 --- | --- 
 id | 会话 ID
-readonly | 只读处理者用户名列表，JSON数组
-readreply | 可回复处理者用户列表，JSON数组
-deadline | 时限字符串，符合 ISO 8601 规范，如 `2015-07-05T06:43:16.907Z`
+readonly | 只读处理者用户名列表，JSON数组，必须
+readreply | 可回复处理者用户列表，JSON数组，必须
+deadline | 时限字符串，符合 ISO 8601 规范，如 `2015-07-05T06:43:16.907Z`，没有时限可省略
 
 ##### 返回（JSON）
 
