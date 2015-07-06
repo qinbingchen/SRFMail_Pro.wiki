@@ -1,3 +1,53 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [用户管理](#%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86)
+  - [登录验证](#%E7%99%BB%E5%BD%95%E9%AA%8C%E8%AF%81)
+      - [参数](#%E5%8F%82%E6%95%B0)
+      - [返回](#%E8%BF%94%E5%9B%9E)
+  - [获取邮件处理人员列表](#%E8%8E%B7%E5%8F%96%E9%82%AE%E4%BB%B6%E5%A4%84%E7%90%86%E4%BA%BA%E5%91%98%E5%88%97%E8%A1%A8)
+      - [参数](#%E5%8F%82%E6%95%B0-1)
+      - [返回](#%E8%BF%94%E5%9B%9E-1)
+  - [获取审核专员列表](#%E8%8E%B7%E5%8F%96%E5%AE%A1%E6%A0%B8%E4%B8%93%E5%91%98%E5%88%97%E8%A1%A8)
+      - [参数](#%E5%8F%82%E6%95%B0-2)
+      - [返回](#%E8%BF%94%E5%9B%9E-2)
+- [信息提取](#%E4%BF%A1%E6%81%AF%E6%8F%90%E5%8F%96)
+  - [获取会话列表](#%E8%8E%B7%E5%8F%96%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8)
+      - [参数](#%E5%8F%82%E6%95%B0-3)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89)
+  - [获取会话详情](#%E8%8E%B7%E5%8F%96%E4%BC%9A%E8%AF%9D%E8%AF%A6%E6%83%85)
+      - [参数](#%E5%8F%82%E6%95%B0-4)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-1)
+  - [status 代码](#status-%E4%BB%A3%E7%A0%81)
+  - [operation type 代码](#operation-type-%E4%BB%A3%E7%A0%81)
+- [动作](#%E5%8A%A8%E4%BD%9C)
+  - [分派邮件](#%E5%88%86%E6%B4%BE%E9%82%AE%E4%BB%B6)
+      - [参数](#%E5%8F%82%E6%95%B0-5)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-2)
+  - [重定向邮件（退回或转发）](#%E9%87%8D%E5%AE%9A%E5%90%91%E9%82%AE%E4%BB%B6%EF%BC%88%E9%80%80%E5%9B%9E%E6%88%96%E8%BD%AC%E5%8F%91%EF%BC%89)
+      - [参数](#%E5%8F%82%E6%95%B0-6)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-3)
+  - [标记为已处理](#%E6%A0%87%E8%AE%B0%E4%B8%BA%E5%B7%B2%E5%A4%84%E7%90%86)
+      - [参数](#%E5%8F%82%E6%95%B0-7)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-4)
+  - [提交邮件（发出或审核）](#%E6%8F%90%E4%BA%A4%E9%82%AE%E4%BB%B6%EF%BC%88%E5%8F%91%E5%87%BA%E6%88%96%E5%AE%A1%E6%A0%B8%EF%BC%89)
+      - [参数](#%E5%8F%82%E6%95%B0-8)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-5)
+  - [审核不通过](#%E5%AE%A1%E6%A0%B8%E4%B8%8D%E9%80%9A%E8%BF%87)
+      - [参数](#%E5%8F%82%E6%95%B0-9)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-6)
+  - [审核通过](#%E5%AE%A1%E6%A0%B8%E9%80%9A%E8%BF%87)
+      - [参数](#%E5%8F%82%E6%95%B0-10)
+      - [返回（JSON）](#%E8%BF%94%E5%9B%9E%EF%BC%88json%EF%BC%89-7)
+- [通用错误消息](#%E9%80%9A%E7%94%A8%E9%94%99%E8%AF%AF%E6%B6%88%E6%81%AF)
+  - [成功](#%E6%88%90%E5%8A%9F)
+  - [失败](#%E5%A4%B1%E8%B4%A5)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+----
+
 ## 用户管理
 
 ### 登录验证
