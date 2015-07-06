@@ -435,7 +435,7 @@ message | 审核意见，纯文本
 id | 会话 ID
 subject | 邮件标题，如不修改邮件内容则省略
 html | 邮件内容，HTML 代码，如不修改邮件内容则省略
-attachments | 附件 ID，字符串，JSON 数组，如 `["id1","id2","id3"]`。附件 ID 通过调用上传附件接口得到，如不修改邮件内容则省略
+attachments | 附件 ID，字符串，JSON 数组，如 `[{"id": "123", "filename": "haha.jpg"}, {"id": "234", "filename": "hehe.txt"}]`。附件 ID 通过调用上传附件接口得到，如不修改邮件内容则省略
 
 ##### 返回（JSON）
 
