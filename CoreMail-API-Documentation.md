@@ -461,7 +461,7 @@ file | 单个或多个文件
 ```json
 {
   "code": 0,
-  "id": "1234567890",
+  "message": "success",
   "file": {
     "name1": "id1",
     "name2": "id2"
