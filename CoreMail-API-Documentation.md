@@ -168,6 +168,7 @@ isRedirected | 是否被转发/退回
       "status": 1,
       "isRejected": false,
       "isRedirected": false,
+      "isUrged": false,
       "lastOperation": {
         "type": 2,
         "operator": "o_username",
@@ -229,6 +230,7 @@ id |  会话ID
   "status": 1,
   "isRejected": false,
   "isRedirected": false,
+  "isUrged": false,
   "operations": [
     {
       "type": 2,
