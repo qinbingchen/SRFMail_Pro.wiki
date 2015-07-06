@@ -27,6 +27,8 @@
   - [reviewer](#reviewer)
     - [审核不通过](#%E5%AE%A1%E6%A0%B8%E4%B8%8D%E9%80%9A%E8%BF%87)
     - [审核通过](#%E5%AE%A1%E6%A0%B8%E9%80%9A%E8%BF%87)
+  - [其他](#%E5%85%B6%E4%BB%96)
+    - [上传附件](#%E4%B8%8A%E4%BC%A0%E9%99%84%E4%BB%B6)
 - [通用错误消息](#%E9%80%9A%E7%94%A8%E9%94%99%E8%AF%AF%E6%B6%88%E6%81%AF)
     - [成功](#%E6%88%90%E5%8A%9F)
     - [失败](#%E5%A4%B1%E8%B4%A5)
@@ -382,7 +384,7 @@ id | 会话 ID
 
 ### 提交邮件或撰写新邮件
 
-方法：`POST/multipart`
+方法：`POST`
 地址：`/api/action/worker/submit`
 
 ##### 参数
@@ -392,9 +394,9 @@ id | 会话 ID
 id | 会话 ID，如为撰写新邮件则省略此参数
 subject | 邮件标题
 html | 邮件内容，HTML代码
-attachments | 附件（通过文件提交）
-needReview | 是否需要审核，`true`或`false`
-reviewer | 指定审核用户的用户名
+attachments | 附件 ID，字符串，JSON 数组，如 `["id1","id2","id3"]`。附件 ID 通过调用上传附件接口得到
+needReview | 是否需要审核，字符串，`true`或`false`
+reviewer | 指定审核用户的用户名，字符串
 
 ##### 返回（JSON）
 
@@ -420,7 +422,7 @@ message | 审核意见，纯文本
 
 ### 审核通过
 
-方法：`POST/multipart`
+方法：`POST`
 地址：`/api/action/reviewer/pass`
 
 ##### 参数
@@ -428,14 +430,37 @@ message | 审核意见，纯文本
 参数名称 | 解释
 --- | --- 
 id | 会话 ID
-subject | 邮件标题
-html | 邮件内容，HTML 代码
-attachmentsId | worker 添加的附件 ID
-additionalAttachments | 审核者添加的额外附件，通过文件提交（没有则省略）
+subject | 邮件标题，如不修改邮件内容则省略
+html | 邮件内容，HTML 代码，如不修改邮件内容则省略
+attachments | 附件 ID，字符串，JSON 数组，如 `["id1","id2","id3"]`。附件 ID 通过调用上传附件接口得到，如不修改邮件内容则省略
 
 ##### 返回（JSON）
 
 通用错误消息返回
+
+## 其他
+
+### 上传附件
+
+方法：`POST/multipart`
+地址：`/api/action/upload`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+file | 单个文件
+
+##### 返回（JSON）
+
+`code`表明是否成功，如果成功`id`为所上传的附件 ID。
+
+```
+{
+  "code": 0,
+  "id": "1234567890"
+}
+```
 
 # 通用错误消息
 
