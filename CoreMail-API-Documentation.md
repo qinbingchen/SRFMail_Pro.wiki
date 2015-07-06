@@ -20,6 +20,7 @@
   - [dispatcher](#dispatcher)
     - [分派邮件](#%E5%88%86%E6%B4%BE%E9%82%AE%E4%BB%B6)
     - [催促邮件](#%E5%82%AC%E4%BF%83%E9%82%AE%E4%BB%B6)
+    - [设置标签](#%E8%AE%BE%E7%BD%AE%E6%A0%87%E7%AD%BE)
   - [worker](#worker)
     - [重定向邮件 退回或转发](#%E9%87%8D%E5%AE%9A%E5%90%91%E9%82%AE%E4%BB%B6-%E9%80%80%E5%9B%9E%E6%88%96%E8%BD%AC%E5%8F%91)
     - [标记为已处理](#%E6%A0%87%E8%AE%B0%E4%B8%BA%E5%B7%B2%E5%A4%84%E7%90%86)
@@ -350,6 +351,21 @@ id | 会话 ID
 
 通用错误消息返回
 
+### 设置标签
+
+方法：`POST`
+地址：`/api/action/dispatcher/set_label`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+labels | 所有标签，字符串，JSON 数组。如`["label1", "label2"]`
+
+##### 返回（JSON）
+
+通用错误消息返回
 
 ## worker
 
