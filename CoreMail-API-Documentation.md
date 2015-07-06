@@ -53,7 +53,7 @@ password | 密码
 
 `code`为`0`表示登录成功，否则失败
 
-```
+```json
 {
   "code": 0,
   "message": "success",
@@ -88,7 +88,7 @@ password | 密码
 
 ##### 返回
 
-```
+```json
 {
   "workers": [
     "user3",
@@ -108,7 +108,7 @@ password | 密码
 
 ##### 返回
 
-```
+```json
 {
   "reviewers": [
     "user1",
@@ -155,7 +155,7 @@ isRedirected | 是否被转发/退回
 
 ##### 返回（JSON）
 
-```
+```json
 {
   "count": 1,
   "sessions": [
@@ -220,7 +220,7 @@ id |  会话ID
 
 ##### 返回（JSON）
 
-```
+```json
 {
   "id": "24468177-C97D-4D87-88F7-CA465B96CE39",
   "readonly": false,
@@ -397,7 +397,7 @@ id | 会话 ID，如为撰写新邮件则省略此参数
 recipients | 收件人，字符串，JSON 数组，如 `["a@example.com"]`，如为回复邮件则省略此参数 
 subject | 邮件标题
 html | 邮件内容，HTML代码
-attachments | 附件 ID，字符串，JSON 数组，如 `["id1","id2","id3"]`。附件 ID 通过调用上传附件接口得到
+attachments | 附件 ID和文件名，字符串，JSON 数组，如 `[{"id": "123", "filename": "haha.jpg"}, {"id": "234", "filename": "hehe.txt"}]`。附件 ID 通过调用上传附件接口得到
 needReview | 是否需要审核，字符串，`true`或`false`
 reviewer | 指定审核用户的用户名，字符串
 
@@ -452,16 +452,20 @@ attachments | 附件 ID，字符串，JSON 数组，如 `["id1","id2","id3"]`。
 
 参数名称 | 解释
 --- | --- 
-file | 单个文件
+file | 单个或多个文件
 
 ##### 返回（JSON）
 
 `code`表明是否成功，如果成功`id`为所上传的附件 ID。
 
-```
+```json
 {
   "code": 0,
-  "id": "1234567890"
+  "id": "1234567890",
+  "file": {
+    "name1": "id1",
+    "name2": "id2"
+  }
 }
 ```
 
@@ -469,7 +473,7 @@ file | 单个文件
 
 ### 成功
 
-```
+```json
 {
   "code": 0,
   "message": "Success"
@@ -478,7 +482,7 @@ file | 单个文件
 
 ### 失败
 
-```
+```json
 {
   "code": 1,
   "message": "Unauthorized"
