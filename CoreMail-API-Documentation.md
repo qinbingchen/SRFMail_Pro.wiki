@@ -96,12 +96,32 @@ isRedirected | 是否被转发/退回
       "status": 1,
       "isRejected": false,
       "isRedirected": false,
+      "lastOperation": {
+        "type": 2,
+        "operator": "o_username",
+        "receiver": "r_username",
+        "message": "please correct all the errors :)",
+        "time": "2015-06-29T10:43:18.897Z",
+        "mail": {
+          "to": "appleseed@apple.com",
+          "subject": "Email Subject Goes Here",
+          "html": "<p>...</p>",
+          "attachments": [
+            {
+              "title": "photo.jpeg",
+              "id": "93C69219-9E0E-42AC-BE62-612F0EEDFA2F"
+            }
+          ]
+        }
+      },
       "income": {
         "subject": "Bugs and Missing Features",
-        "from": [{
-          "address": "ushanbb@gmail.com",
-          "name": "Ushan Boyd"
-        }],
+        "from": [
+          {
+            "address": "ushanbb@gmail.com",
+            "name": "Ushan Boyd"
+          }
+        ],
         "labels": [
           "label1",
           "label2"
