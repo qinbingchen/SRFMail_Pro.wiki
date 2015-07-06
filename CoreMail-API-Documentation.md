@@ -3,30 +3,37 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [用户管理](#%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86)
-  - [登录验证](#%E7%99%BB%E5%BD%95%E9%AA%8C%E8%AF%81)
-  - [获取邮件处理人员列表](#%E8%8E%B7%E5%8F%96%E9%82%AE%E4%BB%B6%E5%A4%84%E7%90%86%E4%BA%BA%E5%91%98%E5%88%97%E8%A1%A8)
-  - [获取审核专员列表](#%E8%8E%B7%E5%8F%96%E5%AE%A1%E6%A0%B8%E4%B8%93%E5%91%98%E5%88%97%E8%A1%A8)
+    - [登录验证](#%E7%99%BB%E5%BD%95%E9%AA%8C%E8%AF%81)
+    - [获取邮件处理人员列表](#%E8%8E%B7%E5%8F%96%E9%82%AE%E4%BB%B6%E5%A4%84%E7%90%86%E4%BA%BA%E5%91%98%E5%88%97%E8%A1%A8)
+    - [获取审核专员列表](#%E8%8E%B7%E5%8F%96%E5%AE%A1%E6%A0%B8%E4%B8%93%E5%91%98%E5%88%97%E8%A1%A8)
+    - [常量定义](#%E5%B8%B8%E9%87%8F%E5%AE%9A%E4%B9%89)
+      - [user role](#user-role)
+      - [user gender](#user-gender)
 - [信息提取](#%E4%BF%A1%E6%81%AF%E6%8F%90%E5%8F%96)
-  - [获取会话列表](#%E8%8E%B7%E5%8F%96%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8)
-  - [获取会话详情](#%E8%8E%B7%E5%8F%96%E4%BC%9A%E8%AF%9D%E8%AF%A6%E6%83%85)
-  - [status 代码](#status-%E4%BB%A3%E7%A0%81)
-  - [operation type 代码](#operation-type-%E4%BB%A3%E7%A0%81)
+    - [获取会话列表](#%E8%8E%B7%E5%8F%96%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8)
+    - [获取会话详情](#%E8%8E%B7%E5%8F%96%E4%BC%9A%E8%AF%9D%E8%AF%A6%E6%83%85)
+    - [常量定义](#%E5%B8%B8%E9%87%8F%E5%AE%9A%E4%B9%89-1)
+      - [status](#status)
+      - [operation type](#operation-type)
 - [动作](#%E5%8A%A8%E4%BD%9C)
-  - [分派邮件](#%E5%88%86%E6%B4%BE%E9%82%AE%E4%BB%B6)
-  - [重定向邮件（退回或转发）](#%E9%87%8D%E5%AE%9A%E5%90%91%E9%82%AE%E4%BB%B6%EF%BC%88%E9%80%80%E5%9B%9E%E6%88%96%E8%BD%AC%E5%8F%91%EF%BC%89)
-  - [标记为已处理](#%E6%A0%87%E8%AE%B0%E4%B8%BA%E5%B7%B2%E5%A4%84%E7%90%86)
-  - [提交邮件（发出或审核）](#%E6%8F%90%E4%BA%A4%E9%82%AE%E4%BB%B6%EF%BC%88%E5%8F%91%E5%87%BA%E6%88%96%E5%AE%A1%E6%A0%B8%EF%BC%89)
-  - [审核不通过](#%E5%AE%A1%E6%A0%B8%E4%B8%8D%E9%80%9A%E8%BF%87)
-  - [审核通过](#%E5%AE%A1%E6%A0%B8%E9%80%9A%E8%BF%87)
+  - [dispatcher](#dispatcher)
+    - [分派邮件](#%E5%88%86%E6%B4%BE%E9%82%AE%E4%BB%B6)
+    - [设定邮件时限](#%E8%AE%BE%E5%AE%9A%E9%82%AE%E4%BB%B6%E6%97%B6%E9%99%90)
+    - [催促邮件](#%E5%82%AC%E4%BF%83%E9%82%AE%E4%BB%B6)
+  - [worker](#worker)
+    - [重定向邮件（退回或转发）](#%E9%87%8D%E5%AE%9A%E5%90%91%E9%82%AE%E4%BB%B6%EF%BC%88%E9%80%80%E5%9B%9E%E6%88%96%E8%BD%AC%E5%8F%91%EF%BC%89)
+    - [标记为已处理](#%E6%A0%87%E8%AE%B0%E4%B8%BA%E5%B7%B2%E5%A4%84%E7%90%86)
+    - [提交邮件（发出或审核）或撰写新邮件](#%E6%8F%90%E4%BA%A4%E9%82%AE%E4%BB%B6%EF%BC%88%E5%8F%91%E5%87%BA%E6%88%96%E5%AE%A1%E6%A0%B8%EF%BC%89%E6%88%96%E6%92%B0%E5%86%99%E6%96%B0%E9%82%AE%E4%BB%B6)
+  - [reviewer](#reviewer)
+    - [审核不通过](#%E5%AE%A1%E6%A0%B8%E4%B8%8D%E9%80%9A%E8%BF%87)
+    - [审核通过](#%E5%AE%A1%E6%A0%B8%E9%80%9A%E8%BF%87)
 - [通用错误消息](#%E9%80%9A%E7%94%A8%E9%94%99%E8%AF%AF%E6%B6%88%E6%81%AF)
-  - [成功](#%E6%88%90%E5%8A%9F)
-  - [失败](#%E5%A4%B1%E8%B4%A5)
+    - [成功](#%E6%88%90%E5%8A%9F)
+    - [失败](#%E5%A4%B1%E8%B4%A5)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-----
-
-## 用户管理
+# 用户管理
 
 ### 登录验证
 
@@ -95,20 +102,22 @@ password | 密码
 }
 ```
 
-### user role 代码
+### 常量定义
+
+#### user role
 
     System: 0,
     Dispatcher: 1,
     Worker: 2,
     Reviewer: 3
 
-### user gender 代码
+#### user gender
 
     Unspecified: 0,
     Male: 1,
     Female: 2
 
-## 信息提取
+# 信息提取
 
 ### 获取会话列表
 
@@ -188,6 +197,7 @@ isRedirected | 是否被转发/退回
 地址：`/api/session/get_detail`
 
 ##### 参数
+
 参数名称 | 解释
 --- | --- 
 id |  会话ID
@@ -259,7 +269,9 @@ id |  会话ID
 }
 ```
 
-### status 代码
+### 常量定义
+
+#### status
 
     New: 0,
     Dispatched: 1,
@@ -269,7 +281,7 @@ id |  会话ID
     PermError: 5,
     TempError: 6
 
-### operation type 代码
+#### operation type
 
     NotAnOperation: 0,
     Dispatch: 1,
@@ -284,7 +296,9 @@ id |  会话ID
     MarkFailed: 10,
     MarkSuccess: 11
 
-## 动作
+# 动作
+
+## dispatcher
 
 ### 分派邮件
 
@@ -302,6 +316,40 @@ readreply | 可回复处理者用户列表，JSON数组
 ##### 返回（JSON）
 
 通用错误消息返回
+
+### 设定邮件时限
+
+方法：`POST`
+地址：`/api/action/dispatcher/set_deadline`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+deadline | 时限字符串，符合 ISO 8601 规范，如 `2015-07-05T06:43:16.907Z`
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+### 催促邮件
+
+方法：`POST`
+地址：`/api/action/dispatcher/urge`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 会话 ID
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+
+## worker
 
 ### 重定向邮件（退回或转发）
 
@@ -334,7 +382,7 @@ id | 会话 ID
 
 通用错误消息返回
 
-### 提交邮件（发出或审核）
+### 提交邮件（发出或审核）或撰写新邮件
 
 方法：`POST/multipart`
 地址：`/api/action/worker/submit`
@@ -343,16 +391,18 @@ id | 会话 ID
 
 参数名称 | 解释
 --- | --- 
-id | 会话 ID
+id | 会话 ID，如为撰写新邮件则省略此参数
 subject | 邮件标题
-html | 邮件内容
-attachments | 附件（文件提交）
+html | 邮件内容，HTML代码
+attachments | 附件（通过文件提交）
 needReview | 是否需要审核，`true`或`false`
 reviewer | 指定审核用户的用户名
 
 ##### 返回（JSON）
 
 通用错误消息返回
+
+## reviewer
 
 ### 审核不通过
 
@@ -364,7 +414,7 @@ reviewer | 指定审核用户的用户名
 参数名称 | 解释
 --- | --- 
 id | 会话 ID
-message | 审核消息
+message | 审核意见，纯文本
 
 ##### 返回（JSON）
 
@@ -372,7 +422,7 @@ message | 审核消息
 
 ### 审核通过
 
-方法：`POST`
+方法：`POST/multipart`
 地址：`/api/action/reviewer/pass`
 
 ##### 参数
@@ -380,12 +430,16 @@ message | 审核消息
 参数名称 | 解释
 --- | --- 
 id | 会话 ID
+subject | 邮件标题
+html | 邮件内容，HTML 代码
+attachmentsId | worker 添加的附件 ID
+additionalAttachments | 审核者添加的额外附件，通过文件提交（没有则省略）
 
 ##### 返回（JSON）
 
 通用错误消息返回
 
-## 通用错误消息
+# 通用错误消息
 
 ### 成功
 
@@ -402,10 +456,5 @@ id | 会话 ID
 {
   "code": 1,
   "message": "Unauthorized"
-}
-
-{
-  "code": 2,
-  "message": "Logic Failure"
 }
 ```
