@@ -394,6 +394,7 @@ id | 会话 ID
 参数名称 | 解释
 --- | --- 
 id | 会话 ID，如为撰写新邮件则省略此参数
+recipients | 收件人，字符串，JSON 数组，如 `["a@example.com"]`，如为回复邮件则省略此参数 
 subject | 邮件标题
 html | 邮件内容，HTML代码
 attachments | 附件 ID，字符串，JSON 数组，如 `["id1","id2","id3"]`。附件 ID 通过调用上传附件接口得到
