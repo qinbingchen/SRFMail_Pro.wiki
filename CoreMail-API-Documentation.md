@@ -45,7 +45,14 @@ password | 密码
 `code`为`0`表示登录成功，否则失败
 
 ```
-{"code":0,"message":"success","id":"5596719e4c8a900e7a91d700","role":1,"name":"test1","gender":1}
+{
+  "code": 0,
+  "message": "success",
+  "id": "5596719e4c8a900e7a91d700",
+  "role": 1,
+  "name": "test1",
+  "gender": 1
+}
 ```
 
 ### 获取邮件处理人员列表
@@ -87,6 +94,19 @@ password | 密码
   ]
 }
 ```
+
+### user role 代码
+
+    System: 0,
+    Dispatcher: 1,
+    Worker: 2,
+    Reviewer: 3
+
+### user gender 代码
+
+    Unspecified: 0,
+    Male: 1,
+    Female: 2
 
 ## 信息提取
 
