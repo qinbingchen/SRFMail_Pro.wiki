@@ -458,7 +458,7 @@ id | 会话 ID
 ### 获取标签列表
 
 方法：`GET`
-地址：`/api/user/list_workers`
+地址：`/api/action/dispatcher/list_labels`
 
 ##### 参数
 
