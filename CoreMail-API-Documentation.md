@@ -65,8 +65,6 @@ password | 密码
 {
   "code": 0,
   "message": "success",
-  "user": "worker1",
-  "password": "********",
   "name": "Yanghe Liu",
   "gender": 1,
   "role": 1,
