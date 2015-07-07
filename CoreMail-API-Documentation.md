@@ -7,6 +7,10 @@
     - [登出](#%E7%99%BB%E5%87%BA)
     - [获取邮件处理人员列表](#%E8%8E%B7%E5%8F%96%E9%82%AE%E4%BB%B6%E5%A4%84%E7%90%86%E4%BA%BA%E5%91%98%E5%88%97%E8%A1%A8)
     - [获取审核专员列表](#%E8%8E%B7%E5%8F%96%E5%AE%A1%E6%A0%B8%E4%B8%93%E5%91%98%E5%88%97%E8%A1%A8)
+    - [添加用户](#%E6%B7%BB%E5%8A%A0%E7%94%A8%E6%88%B7)
+    - [删除用户](#%E5%88%A0%E9%99%A4%E7%94%A8%E6%88%B7)
+    - [修改用户个人信息](#%E4%BF%AE%E6%94%B9%E7%94%A8%E6%88%B7%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF)
+    - [拉取用户个人信息](#%E6%8B%89%E5%8F%96%E7%94%A8%E6%88%B7%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF)
     - [常量定义](#%E5%B8%B8%E9%87%8F%E5%AE%9A%E4%B9%89)
       - [user role](#user-role)
       - [user gender](#user-gender)
@@ -28,6 +32,9 @@
   - [reviewer](#reviewer)
     - [审核不通过](#%E5%AE%A1%E6%A0%B8%E4%B8%8D%E9%80%9A%E8%BF%87)
     - [审核通过](#%E5%AE%A1%E6%A0%B8%E9%80%9A%E8%BF%87)
+  - [系统设置](#%E7%B3%BB%E7%BB%9F%E8%AE%BE%E7%BD%AE)
+    - [更新系统设置](#%E6%9B%B4%E6%96%B0%E7%B3%BB%E7%BB%9F%E8%AE%BE%E7%BD%AE)
+    - [拉取当前系统设置](#%E6%8B%89%E5%8F%96%E5%BD%93%E5%89%8D%E7%B3%BB%E7%BB%9F%E8%AE%BE%E7%BD%AE)
   - [其他](#%E5%85%B6%E4%BB%96)
     - [上传附件](#%E4%B8%8A%E4%BC%A0%E9%99%84%E4%BB%B6)
 - [通用错误消息](#%E9%80%9A%E7%94%A8%E9%94%99%E8%AF%AF%E6%B6%88%E6%81%AF)
@@ -52,16 +59,18 @@ password | 密码
 
 ##### 返回
 
-`code`为`0`表示登录成功，否则失败
+`code`为`0`表示登录成功，包含个人信息；否则登录失败
 
 ```json
 {
   "code": 0,
   "message": "success",
-  "id": "5596719e4c8a900e7a91d700",
+  "user": "worker1",
+  "password": "********",
+  "name": "Yanghe Liu",
+  "gender": 1,
   "role": 1,
-  "name": "test1",
-  "gender": 1
+  "defaultReviewer": "reviewer1"
 }
 ```
 
@@ -117,6 +126,85 @@ password | 密码
   ]
 }
 ```
+
+### 添加用户
+
+方法：`POST`
+地址：`/api/user/add`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+user | 用户名
+password | 密码
+name | 真实姓名
+gender | 性别（代码）
+role | 角色（代码）
+defaultReviewer | 默认审核人用户名，只在 role 为 2 (worker) 时有效
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+### 删除用户
+
+方法：`POST`
+地址：`/api/user/delete`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+user | 用户名
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+### 修改用户个人信息
+
+方法：`POST`
+地址：`/api/user/modify`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+user | 用户名
+password | 密码
+name | 真实姓名
+gender | 性别（代码）
+role | 角色（代码）
+defaultReviewer | 默认审核人用户名，只在 role 为 2 (worker) 时有效
+
+### 拉取用户个人信息
+
+方法：`GET`
+地址：`/api/user/get_detail`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+user | 用户名
+
+##### 返回
+
+```json
+{
+  "user": "worker1",
+  "password": "********",
+  "name": "Yanghe Liu",
+  "gender": 1,
+  "role": 1,
+  "defaultReviewer": "reviewer1"
+}
+```
+
+##### 返回（JSON）
+
+通用错误消息返回
 
 ### 常量定义
 
@@ -456,6 +544,50 @@ attachments | 附件 ID，字符串，JSON 数组，如 `[{"id": "123", "filenam
 ##### 返回（JSON）
 
 通用错误消息返回
+
+## 系统设置
+
+### 更新系统设置
+
+方法：`POST`
+地址：`/api/configure/set`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+account | 邮箱地址
+password | 密码
+imap | IMAP 服务器地址
+smtp | SMTP 服务器地址
+name | 系统发出邮件时的显示姓名
+from | 系统发出邮件时的显示地址
+
+##### 返回（JSON）
+
+通用错误消息返回
+
+### 拉取当前系统设置
+
+方法：`GET`
+地址：`/api/configure/get`
+
+##### 参数
+
+不接受任何参数
+
+##### 返回（JSON）
+
+```json
+{
+  "account": "inner-email@example.com",
+  "password": "a.very.weak.password",
+  "imap": "imap.renfei.org",
+  "smtp": "smtp.v2.renfei.org",
+  "name": "David Browning",
+  "from": "canonical@example.com"
+}
+```
 
 ## 其他
 
