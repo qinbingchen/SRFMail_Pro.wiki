@@ -507,7 +507,7 @@ id | 会话 ID，如为撰写新邮件则省略此参数
 recipients | 收件人，字符串，JSON 数组，如 `["a@example.com"]`，如为回复邮件则省略此参数 
 subject | 邮件标题
 html | 邮件内容，HTML代码
-attachments | 附件 ID和文件名，字符串，JSON 数组，如 `[{"id": "123", "filename": "haha.jpg"}, {"id": "234", "filename": "hehe.txt"}]`。附件 ID 通过调用上传附件接口得到
+attachments | 附件 ID和文件名，字符串，JSON 数组，如 `["123", "234", "345"]`。附件 ID 通过调用上传附件接口得到
 needReview | 是否需要审核，字符串，`true`或`false`
 reviewer | 指定审核用户的用户名，字符串
 
@@ -545,7 +545,7 @@ message | 审核意见，纯文本
 id | 会话 ID
 subject | 邮件标题，如不修改邮件内容则省略
 html | 邮件内容，HTML 代码，如不修改邮件内容则省略
-attachments | 附件 ID，字符串，JSON 数组，如 `[{"id": "123", "filename": "haha.jpg"}, {"id": "234", "filename": "hehe.txt"}]`。附件 ID 通过调用上传附件接口得到，如不修改邮件内容则省略
+attachments | 附件 ID，字符串，JSON 数组，如 `["123", "234", "345"]`。附件 ID 通过调用上传附件接口得到，如不修改邮件内容则省略
 
 ##### 返回（JSON）
 
@@ -600,7 +600,7 @@ from | 系统发出邮件时的显示地址
 ### 上传附件
 
 方法：`POST/multipart`
-地址：`/api/action/upload`
+地址：`/api/attachment/upload`
 
 ##### 参数
 
@@ -608,20 +608,18 @@ from | 系统发出邮件时的显示地址
 --- | --- 
 file | 单个或多个文件
 
-##### 返回（JSON）
+### 下载附件
 
-`code`表明是否成功，如果成功`id`为所上传的附件 ID。
+方法：`POST/multipart`
+地址：`/api/attachment/download`
 
-```json
-{
-  "code": 0,
-  "message": "success",
-  "file": {
-    "name1": "id1",
-    "name2": "id2"
-  }
-}
-```
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+id | 附件id
+
+##### 返回（application/octet-stream）
 
 # 通用错误消息
 
