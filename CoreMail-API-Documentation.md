@@ -234,10 +234,7 @@ user | 用户名
 参数名称 | 解释
 --- | --- 
 status | 会话状态，数值含义见下文
-dispatcherUserName | 分拣者用户名（如果已被分拣）
-workerUserName | 处理者用户名（如果已被分拣）
 readonly | 是否对处理者只读（如果已被分拣）
-reviewer | 审核者用户名（如果已提交审核）
 isRejected | 是否被拒绝
 isRedirected | 是否被转发/退回
 
