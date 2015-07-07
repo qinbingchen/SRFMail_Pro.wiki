@@ -360,7 +360,6 @@ id |  会话ID
     ]
   },
   "reply": {
-    "to": "appleseed@apple.com",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
     "time": "2015-06-29T10:43:18.897Z",
@@ -370,6 +369,14 @@ id |  会话ID
         "id": "93C69219-9E0E-42AC-BE62-612F0EEDFA2F"
       }
     ]
+    "from": [{
+      "address": "ushanbb@gmail.com",
+      "name": "Ushan Boyd"
+    }],
+    "to": [{
+      "address": "ushanbb@gmail.com",
+      "name": "Ushan Boyd"
+    }]
   }
 }
 ```
