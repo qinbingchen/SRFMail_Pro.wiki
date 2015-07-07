@@ -443,6 +443,31 @@ id | 会话 ID
 
 通用错误消息返回
 
+### 获取标签列表
+
+方法：`GET`
+地址：`/api/user/list_workers`
+
+##### 参数
+
+不接受任何参数
+
+##### 返回
+
+```json
+{
+  "labels": [
+    {
+      names: "Important",
+      color: "#FF0000"
+    },
+    {
+      names: "Invitation",
+      color: "#FFFF00"
+    }
+  ]
+}
+```
 ### 设置标签
 
 方法：`POST`
