@@ -363,6 +363,7 @@ id |  会话ID
     "to": "appleseed@apple.com",
     "subject": "Email Subject Goes Here",
     "html": "<p>...</p>",
+    "time": "2015-06-29T10:43:18.897Z",
     "attachments": [
       {
         "title": "photo.jpeg",
