@@ -458,12 +458,12 @@ id | 会话 ID
 {
   "labels": [
     {
-      names: "Important",
-      color: "#FF0000"
+      "names:" "Important",
+      "color:" "#FF0000"
     },
     {
-      names: "Invitation",
-      color: "#FFFF00"
+      "names:" "Invitation",
+      "color:" "#FFFF00"
     }
   ]
 }
