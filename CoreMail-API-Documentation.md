@@ -609,6 +609,20 @@ from | 系统发出邮件时的显示地址
 --- | --- 
 file | 单个或多个文件
 
+##### 返回 (json)
+`code`表明是否成功，如果成功`id`为所上传名称为`name`的附件 ID。
+ 
+```json
+{
+  "code": 0,
+  "message": "success",
+  "file": {
+    "name1": "id1",
+    "name2": "id2"
+  }
+}
+```
+
 ### 下载附件
 
 方法：`GET`
