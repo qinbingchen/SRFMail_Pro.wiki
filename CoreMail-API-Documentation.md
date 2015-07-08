@@ -237,19 +237,19 @@ status | 会话状态，数值含义见下文
 readonly | 是否对处理者只读（如果已被分拣）
 isRejected | 是否被拒绝
 isRedirected | 是否被转发/退回
-last | 本次返回列表的第一个会话的上一个会话的 index 属性（按照 index 降序排序）
-limit | 返回会话数量
+last | 本次返回列表的第一个会话的上一个会话的 index 属性（按照 index 降序排序）。可选（省略则从整个列表第1个开始返回）。
+limit | 返回会话数量，可选
 
 ##### 返回（JSON）
 
 ```json
 {
-  "done": false, // 本次返回列表的后面是否还有数据
+  "done": false, //本次返回列表的后面是否还有数据
   "count": 1,
   "sessions": [
     {
       "id": "24468177-C97D-4D87-88F7-CA465B96CE39",
-      "index": 10,
+      "index": 10, //新增
       "readonly": false,
       "dispatcher": "d_username",
       "worker": "w_username",
