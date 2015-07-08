@@ -129,7 +129,7 @@ password | 密码
 ### 添加用户
 
 方法：`POST`
-地址：`/api/user/add`
+地址：`/api/system/user/add`
 
 ##### 参数
 
@@ -149,7 +149,7 @@ defaultReviewer | 默认审核人用户名，只在 role 为 2 (worker) 时有�
 ### 删除用户
 
 方法：`POST`
-地址：`/api/user/delete`
+地址：`/api/system/user/remove`
 
 ##### 参数
 
@@ -164,14 +164,13 @@ user | 用户名
 ### 修改用户个人信息
 
 方法：`POST`
-地址：`/api/user/modify`
+地址：`/api/system/user/modify`
 
 ##### 参数
 
 参数名称 | 解释
 --- | --- 
 user | 用户名
-password | 密码
 name | 真实姓名
 gender | 性别（代码）
 role | 角色（代码）
@@ -180,7 +179,7 @@ defaultReviewer | 默认审核人用户名，只在 role 为 2 (worker) 时有�
 ### 拉取用户个人信息
 
 方法：`GET`
-地址：`/api/user/get_detail`
+地址：`/api/system/user/detail`
 
 ##### 参数
 
@@ -193,7 +192,6 @@ user | 用户名
 ```json
 {
   "user": "worker1",
-  "password": "********",
   "name": "Yanghe Liu",
   "gender": 1,
   "role": 1,
