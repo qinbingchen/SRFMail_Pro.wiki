@@ -86,6 +86,23 @@ password | 密码
 
 通用错误返回
 
+### 修改密码
+
+方法：`POST`
+地址：`/api/user/password`
+
+##### 参数
+
+参数名称 | 解释
+--- | --- 
+user | 用户名
+oldPassword | 旧密码
+newPassword | 新密码
+
+##### 返回
+
+通用错误返回
+
 ### 获取邮件处理人员列表
 
 方法：`GET`
@@ -171,6 +188,7 @@ user | 用户名
 参数名称 | 解释
 --- | --- 
 user | 用户名
+password | 密码
 name | 真实姓名
 gender | 性别（代码）
 role | 角色（代码）
