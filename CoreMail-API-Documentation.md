@@ -628,18 +628,30 @@ attachments | 附件 ID，字符串，JSON 数组，如 `["123", "234", "345"]`�
 ### 更新系统设置
 
 方法：`POST`
-地址：`/api/configure/set`
+地址：`/api/system/settings`
 
-##### 参数
+##### 参数`jsonencoded`
 
-参数名称 | 解释
---- | --- 
-account | 邮箱地址
-password | 密码
-imap | IMAP 服务器地址
-smtp | SMTP 服务器地址
-name | 系统发出邮件时的显示姓名
-from | 系统发出邮件时的显示地址
+```json
+{
+    "mail": {
+        "username": "asdf@123.com",
+        "password": "asdfasdf",
+        "imap": {
+            "host": "imap.123.com",
+            "port": 993
+        },
+        "smtp": {
+            "host": "smtp.123.com",
+            "port": 465
+        }
+    },
+    "sender": {
+        "name": "asdf",
+        "address": "asdf@123.com"
+    }
+}
+```
 
 ##### 返回（JSON）
 
@@ -648,7 +660,7 @@ from | 系统发出邮件时的显示地址
 ### 拉取当前系统设置
 
 方法：`GET`
-地址：`/api/configure/get`
+地址：`/api/system/settings`
 
 ##### 参数
 
@@ -658,12 +670,24 @@ from | 系统发出邮件时的显示地址
 
 ```json
 {
-  "account": "inner-email@example.com",
-  "password": "a.very.weak.password",
-  "imap": "imap.renfei.org",
-  "smtp": "smtp.v2.renfei.org",
-  "name": "David Browning",
-  "from": "canonical@example.com"
+    "code": 0,
+    "message": "success",
+    "mail": {
+        "username": "asdf@123.com",
+        "password": "asdfasdf",
+        "imap": {
+            "host": "imap.123.com",
+            "port": 993
+        },
+        "smtp": {
+            "host": "smtp.123.com",
+            "port": 465
+        }
+    },
+    "sender": {
+        "name": "asdf",
+        "address": "asdf@123.com"
+    }
 }
 ```
 
