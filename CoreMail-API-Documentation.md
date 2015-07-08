@@ -461,11 +461,13 @@ id | 会话 ID
 地址：`/api/action/dispatcher/set_all_labels`
 
 ##### 参数
-数组
+
 参数名称 | 解释
 --- | --- 
 name | 标签的名字，字符串
 color | 标签的颜色，字符串（如#FFFFFF）。可不填，默认为灰色
+
+数组
 
 ##### 返回
 
