@@ -464,10 +464,9 @@ id | 会话 ID
 
 参数名称 | 解释
 --- | --- 
-name | 标签的名字，字符串
-color | 标签的颜色，字符串（如#FFFFFF）。可不填，默认为灰色
-
-数组
+labels | labels的数组
+name | labels数组中每个元素的key，该标签的名字，字符串
+color | labels数组中每个元素的key，标签的颜色，字符串（如#FFFFFF）。可不填，默认为灰色
 
 ##### 返回
 
